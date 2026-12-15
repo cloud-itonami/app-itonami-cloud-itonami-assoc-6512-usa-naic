@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-6512-usa-naic
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.naicselfregulatoryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-6512-usa-naic")
+  (:iri-base "https://itonami.cloud/ns/naic-self-regulatory-rule-catalog#")
+
+  (class :naic-self-regulatory-rule-catalog/RegulatoryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:naic-self-regulatory-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :naic-self-regulatory-rule-catalog/entityId)
+    (:required [:naic-self-regulatory-rule-catalog/entityId :naic-self-regulatory-rule-catalog/ruleCode :naic-self-regulatory-rule-catalog/ruleTitle :naic-self-regulatory-rule-catalog/ruleCategory :naic-self-regulatory-rule-catalog/isicCode :naic-self-regulatory-rule-catalog/effectiveDate :naic-self-regulatory-rule-catalog/status])
+    (:invariant "Every RegulatoryRule must be traceable to exactly one InsuranceBody as its publishing authority; orphaned rules without a publishing body ar")
+    (:meaning "Source-authority invariant for rule provenance"))
+
+  (class :naic-self-regulatory-rule-catalog/InsuranceBody
+    (:extends [:kotoba/Resource])
+    (:implements [:naic-self-regulatory-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :naic-self-regulatory-rule-catalog/entityId)
+    (:required [:naic-self-regulatory-rule-catalog/entityId :naic-self-regulatory-rule-catalog/bodyName :naic-self-regulatory-rule-catalog/iso3166Code :naic-self-regulatory-rule-catalog/isicCode :naic-self-regulatory-rule-catalog/federationId :naic-self-regulatory-rule-catalog/establishedYear :naic-self-regulatory-rule-catalog/isPublicSector])
+    (:invariant "A JurisdictionAdoption cannot reference a RegulatoryRule that does not exist or whose status is 'withdrawn'; adoption records are immutable")
+    (:meaning "Referential integrity between adoptions and rules"))
+
+  (class :naic-self-regulatory-rule-catalog/JurisdictionAdoption
+    (:extends [:kotoba/Resource])
+    (:implements [:naic-self-regulatory-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :naic-self-regulatory-rule-catalog/entityId)
+    (:required [:naic-self-regulatory-rule-catalog/entityId :naic-self-regulatory-rule-catalog/jurisdictionCode :naic-self-regulatory-rule-catalog/adoptionDate :naic-self-regulatory-rule-catalog/amendmentCount :naic-self-regulatory-rule-catalog/isMandatory :naic-self-regulatory-rule-catalog/complianceDeadline])
+    (:invariant "AuditLedgerEntry records are append-only; once written, no field may be modified. The payloadHash must match the canonical serialization of")
+    (:meaning "Audit trail integrity guarantee"))
+
+  (class :naic-self-regulatory-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:naic-self-regulatory-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :naic-self-regulatory-rule-catalog/entityId)
+    (:required [:naic-self-regulatory-rule-catalog/entityId :naic-self-regulatory-rule-catalog/eventType :naic-self-regulatory-rule-catalog/actorId :naic-self-regulatory-rule-catalog/eventTimestamp :naic-self-regulatory-rule-catalog/payloadHash :naic-self-regulatory-rule-catalog/isVerified])
+    (:invariant "A CrossCountryComparison must include at least two distinct InsuranceBody records sharing the same isicCode; alignmentScore must be in [0.0,")
+    (:meaning "Cross-country comparison coherence"))
+
+  (class :naic-self-regulatory-rule-catalog/CrossCountryComparison
+    (:extends [:kotoba/Resource])
+    (:implements [:naic-self-regulatory-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :naic-self-regulatory-rule-catalog/entityId)
+    (:required [:naic-self-regulatory-rule-catalog/entityId :naic-self-regulatory-rule-catalog/comparisonKey :naic-self-regulatory-rule-catalog/bodyCount :naic-self-regulatory-rule-catalog/alignmentScore :naic-self-regulatory-rule-catalog/lastComputedAt :naic-self-regulatory-rule-catalog/isFederated])
+    (:invariant "All RegulatoryRule, InsuranceBody, and CrossCountryComparison records must carry a valid ISIC code; for this repository, the expected code i")
+    (:meaning "Industry classification consistency"))
+
+  (relation :naic-self-regulatory-rule-catalog/bodyPublishesRule
+    (:from :naic-self-regulatory-rule-catalog/InsuranceBody)
+    (:to :naic-self-regulatory-rule-catalog/RegulatoryRule)
+    (:foreign-key :naic-self-regulatory-rule-catalog/entityId))
+
+  (relation :naic-self-regulatory-rule-catalog/jurisdictionAdoptsRule
+    (:from :naic-self-regulatory-rule-catalog/JurisdictionAdoption)
+    (:to :naic-self-regulatory-rule-catalog/RegulatoryRule)
+    (:foreign-key :naic-self-regulatory-rule-catalog/entityId))
+
+  (relation :naic-self-regulatory-rule-catalog/ledgerTracksEntity
+    (:from :naic-self-regulatory-rule-catalog/AuditLedgerEntry)
+    (:to :naic-self-regulatory-rule-catalog/RegulatoryRule)
+    (:foreign-key :naic-self-regulatory-rule-catalog/entityId))
+
+  (relation :naic-self-regulatory-rule-catalog/comparisonCoversBody
+    (:from :naic-self-regulatory-rule-catalog/CrossCountryComparison)
+    (:to :naic-self-regulatory-rule-catalog/InsuranceBody)
+    (:foreign-key :naic-self-regulatory-rule-catalog/entityId))
+
+  (relation :naic-self-regulatory-rule-catalog/bodyGovernsAdoption
+    (:from :naic-self-regulatory-rule-catalog/InsuranceBody)
+    (:to :naic-self-regulatory-rule-catalog/JurisdictionAdoption)
+    (:foreign-key :naic-self-regulatory-rule-catalog/entityId))
+
+  (action :naic-self-regulatory-rule-catalog/register-regulatory-rule
+    (:target :naic-self-regulatory-rule-catalog/RegulatoryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new regulatory rule record in the NAIC model-law catalog with mandatory rule code, category, and effective date."))
+
+  (action :naic-self-regulatory-rule-catalog/record-jurisdiction-adoption
+    (:target :naic-self-regulatory-rule-catalog/JurisdictionAdoption)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a jurisdiction's adoption of a specific regulatory rule, including adoption date and mandatory status."))
+
+  (action :naic-self-regulatory-rule-catalog/append-audit-ledger-entry
+    (:target :naic-self-regulatory-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable, hash-verified audit entry to the ledger tracking changes to rules or adoptions."))
+
+  (action :naic-self-regulatory-rule-catalog/compute-cross-country-alignment
+    (:target :naic-self-regulatory-rule-catalog/CrossCountryComparison)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a federation-level alignment computation comparing rule sets across insurance bodies sharing the same ISIC code."))
+
+  (action :naic-self-regulatory-rule-catalog/update-rule-status
+    (:target :naic-self-regulatory-rule-catalog/RegulatoryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a regulatory rule's status between active, superseded, withdrawn, or draft states."))
+
+)

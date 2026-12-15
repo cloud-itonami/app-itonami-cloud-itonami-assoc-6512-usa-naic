@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-65-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiAssoc6512UsaNa",
+  "ontologySha256": "e517713d5d2b5deaefc5293795c81fd45ca4666d499d02d815d2e4dea9afe776",
+  "ontologyMetadataSha256": "e950883d390554353407e75c7e8998403b608db1527a03c9e780e363d84d5fc4",
+  "sdkTreeSha256": "2d2cb883b72263b38e61bf4feb45a9c59d2e3ab20be88af23feaf29a276a713a",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "48dd5b6cd75e71074bef05a5b8651f91b9d7baa3de87dd43512034be191ace26"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4eb6159cb4530d4e22db10e8378c44fffce83706e6c81d9228d41d4522f2440e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "fc1064076074272c4be842af0fa40127bc53e50e95efa60930360370d5736c87"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "c9dd79b283906940b9cbfcbe517ebd7507a7da0b82f91ba7f85f0fb117027cd3"
+    },
+    {
+      "path": "sdk/ontology/actions/computeCrossCountryAlignment.ts",
+      "sha256": "f7a69a4248564748e703167873c76d6798d271cb8899c126e14b7085ab54040f"
+    },
+    {
+      "path": "sdk/ontology/actions/recordJurisdictionAdoption.ts",
+      "sha256": "f25aea3ddb72f5434027bd0368cc05ab3f64f4cb236cc8a2eab801bb767740e7"
+    },
+    {
+      "path": "sdk/ontology/actions/registerRegulatoryRule.ts",
+      "sha256": "e28d4628e1a102ec25c5383b873e5be3f25143a58e1eb7dca9c641dcb39c34b2"
+    },
+    {
+      "path": "sdk/ontology/actions/updateRuleStatus.ts",
+      "sha256": "b89e3024f8deb388f60e06563e7b592da766d0e6d2651c11584260013ca85db0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "24f718c07434ece859296f792e5f8ef03de70e8f7be34f1af04be9f715d74f09"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7ea673164cfada9e23e74ef6ec673d5cfa157e42a9a334da7cf0fc0377845de8"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "2129ed01ad582a836e5a34afafc39d85bc9c43f95a83c47d9ddecd1c56471f43"
+    },
+    {
+      "path": "sdk/ontology/objects/CrossCountryComparison.ts",
+      "sha256": "f4de0e37493e5ba034bb75b576f21feef02116f76c22743ef16bda7d18f5a3a2"
+    },
+    {
+      "path": "sdk/ontology/objects/InsuranceBody.ts",
+      "sha256": "a118546e4748c6bd4751351703668f98b6b3c9fe42421d8f7af1dc6efdcb6060"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAdoption.ts",
+      "sha256": "9970e253b28ed2d6445b274823de9d341ecd955fe73244174d5e1bf6480645c5"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryRule.ts",
+      "sha256": "56fa2904bdc3ba11c7ef5acd33078437731cc5ba35e024b6c6ef261126c4ede4"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
